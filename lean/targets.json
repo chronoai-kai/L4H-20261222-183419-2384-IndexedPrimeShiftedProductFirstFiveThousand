@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-183419-2384-IndexedPrimeShiftedProductFirstFiveThousand",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "5aafd20d97989d8f6e190d61db5efbcd198147270896696e9ae5fbef86f7d8e0",
+      "source": {
+        "revision": "264ca334892d5a8af682e185addb88d27b776814",
+        "path": "README.md",
+        "sha256": "b6e458f1347edf69830b391e293b52b7b8037e2f66b9ab41c4abea8297d3ebf8",
+        "authors": [
+          "MaximkaRpeka123"
+        ],
+        "locator": "MathOverflow 518420, revision 3, paragraph 3, reported verification",
+        "prior_credit": "MaximkaRpeka123 reports this finite verification in the question. Shahrooz Janbaz edited its wording. The computation has not been independently repeated here."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $1\\le n\\le 5000$, if $p_n$ is the $n$th prime with $p_1=2$, then $2^n p_n+1$ has a prime divisor strictly greater than $p_n$.",
+          "title": "The first five thousand cases of the prime divisor conjecture",
+          "value": "The finite verification has two inclusive endpoints and can be checked independently of the unrestricted conjecture."
+        },
+        "zh": {
+          "statement": "对每个整数 $1\\le n\\le 5000$，记 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$。整数 $2^n p_n+1$ 有严格大于 $p_n$ 的素因子。",
+          "title": "素因子猜想的前五千个情形",
+          "value": "有限检验包含区间的两个端点，可以独立于一般猜想进行核验。"
+        }
+      }
+    }
+  }
 }
