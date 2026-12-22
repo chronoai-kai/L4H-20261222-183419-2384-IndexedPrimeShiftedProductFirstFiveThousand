@@ -133,8 +133,10 @@ private theorem prefix_facts (bound : ℕ) (hbound : bound ≤ 48612) :
         exact ih.witnessed h p hprime (lt_of_le_of_ne (Nat.le_of_lt_succ hlt) hne)
 
 private theorem target_of_range_check (cutoff : ℕ) (hcutoff : cutoff ≤ 48612) (hcount : (checkThrough cutoff).count = 5000)
-    (hvalid : (checkThrough cutoff).valid = true) : wishpool_target_prop := by
-  intro n hn₀ hn₁
+    (hvalid : (checkThrough cutoff).valid = true)
+    (n : ℕ) (hn₀ : 1 ≤ n) (hn₁ : n ≤ 5000) :
+    ∃ q : ℕ, Nat.Prime q ∧ Nat.nth Nat.Prime (n - 1) < q ∧
+      q ∣ 2 ^ n * Nat.nth Nat.Prime (n - 1) + 1 := by
   let p := Nat.nth Nat.Prime (n - 1)
   have hfacts := prefix_facts cutoff hcutoff
   have hcnt : Nat.count Nat.Prime cutoff = 5000 := hfacts.count_eq.symm.trans hcount
@@ -1698,9 +1700,10 @@ private theorem checked_48512 : checkThrough 48512 = ⟨4990, boundaryProduct 37
 private theorem checked_48612 : checkThrough 48612 = ⟨5000, boundaryProduct 380, true⟩ :=
   continue_verified_window (width := 100) checked_48512 (by decide +kernel)
 
-theorem complete : wishpool_target_prop := by
-  apply target_of_range_check 48612 (by decide)
-  · exact congrArg Prefix.count checked_48612
-  · exact congrArg Prefix.valid checked_48612
+theorem prime_divisor (n : ℕ) (hn₀ : 1 ≤ n) (hn₁ : n ≤ 5000) :
+    ∃ q : ℕ, Nat.Prime q ∧ Nat.nth Nat.Prime (n - 1) < q ∧
+      q ∣ 2 ^ n * Nat.nth Nat.Prime (n - 1) + 1 :=
+  target_of_range_check 48612 (by decide)
+    (congrArg Prefix.count checked_48612) (congrArg Prefix.valid checked_48612) n hn₀ hn₁
 
 end IndexedPrimeRange
