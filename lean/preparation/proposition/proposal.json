@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "1\\leq n",
+      "id": "lower",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n\\leq 5000",
+      "id": "upper",
+      "lean_fragment": "n ≤ 5000 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the conjecture",
+      "id": "same",
+      "lean_fragment": "let p := Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "found no counterexamples",
+      "id": "verified",
+      "lean_fragment": "∃ q : ℕ, Nat.Prime q ∧ p < q ∧ q ∣ 2 ^ n * p + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-264ca334892d5a8af682e185addb88d27b776814",
+  "reading": {
+    "en": {
+      "contribution": "The finite verification has two inclusive endpoints and can be checked independently of the unrestricted conjecture.",
+      "credit": "MaximkaRpeka123 reports this finite verification in the question. Shahrooz Janbaz edited its wording. The computation has not been independently repeated here.",
+      "motivation": "Which initial range does the author report checking?",
+      "statement": "For every integer $1\\le n\\le 5000$, if $p_n$ is the $n$th prime with $p_1=2$, then $2^n p_n+1$ has a prime divisor strictly greater than $p_n$.",
+      "title": "The first five thousand cases of the prime divisor conjecture"
+    },
+    "zh": {
+      "contribution": "有限检验包含区间的两个端点，可以独立于一般猜想进行核验。",
+      "credit": "MaximkaRpeka123 在原帖正文中报告了这项有限检验。Shahrooz Janbaz 修改了措辞。这里未独立重跑这项计算。",
+      "motivation": "作者在正文中报告检验了哪些指标？",
+      "statement": "对每个整数 $1\\le n\\le 5000$，记 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$。整数 $2^n p_n+1$ 有严格大于 $p_n$ 的素因子。",
+      "title": "素因子猜想的前五千个情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-183419-2384-IndexedPrimeShiftedProductFirstFiveThousand",
+  "review_scope": {
+    "boundary_cases": "The first and five-thousandth indices are both included. The cutoff applies to the index, with no upper bound imposed on the prime divisor.",
+    "correspondence": {
+      "conclusion": "For every integer $1\\le n\\le 5000$, if $p_n$ is the $n$th prime with $p_1=2$, then $2^n p_n+1$ has a prime divisor strictly greater than $p_n$.",
+      "correspondence": "Subtracting one from a positive index converts the author's enumeration to Mathlib's zero-based nth prime. The product plus one is greater than one. Its prime divisors form a finite nonempty set, so its maximum exceeds the threshold exactly when some prime divisor exceeds that threshold. The witness may depend on the index.",
+      "definitions": "Use the primes in strictly increasing order starting at $2$. For $m>1$, the notation $P^+(m)$ denotes its largest prime divisor. The exponential factor is $2^n$ and the summand $1$ is added to the entire product.",
+      "hypotheses": "Use the primes in strictly increasing order starting at $2$. For $m>1$, the notation $P^+(m)$ denotes its largest prime divisor. The exponential factor is $2^n$ and the summand $1$ is added to the entire product.",
+      "reviewer": "site-review-mhk33wp2QHYC6ZkcCJv5Bau8f0FciczzVrCES4G1gw4",
+      "scope": "The first and five-thousandth indices are both included. The cutoff applies to the index, with no upper bound imposed on the prime divisor.",
+      "source_statement": "For every integer $1\\le n\\le 5000$, if $p_n$ is the $n$th prime with $p_1=2$, then $2^n p_n+1$ has a prime divisor strictly greater than $p_n$."
+    },
+    "dependencies": "Natural number powers, prime enumeration, divisibility, primality and order.",
+    "domains": "Use the primes in strictly increasing order starting at $2$. For $m>1$, the notation $P^+(m)$ denotes its largest prime divisor. The exponential factor is $2^n$ and the summand $1$ is added to the entire product.",
+    "nonvacuity": "The first index selects two and the number being tested is five.",
+    "preparer": "site-publication-264ca334892d5a8af682e185addb88d27b776814",
+    "reviewer": "site-review-mhk33wp2QHYC6ZkcCJv5Bau8f0FciczzVrCES4G1gw4",
+    "source_sha256": "b6e458f1347edf69830b391e293b52b7b8037e2f66b9ab41c4abea8297d3ebf8",
+    "target_digest": "5aafd20d97989d8f6e190d61db5efbcd198147270896696e9ae5fbef86f7d8e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "MaximkaRpeka123"
+    ],
+    "locator": "MathOverflow 518420, revision 3, paragraph 3, reported verification",
+    "path": "README.md",
+    "prior_credit": "MaximkaRpeka123 reports this finite verification in the question. Shahrooz Janbaz edited its wording. The computation has not been independently repeated here.",
+    "revision": "264ca334892d5a8af682e185addb88d27b776814",
+    "sha256": "b6e458f1347edf69830b391e293b52b7b8037e2f66b9ab41c4abea8297d3ebf8"
+  },
+  "source_digest": "b6e458f1347edf69830b391e293b52b7b8037e2f66b9ab41c4abea8297d3ebf8",
+  "sources": {
+    "README.md": {
+      "sha256": "b6e458f1347edf69830b391e293b52b7b8037e2f66b9ab41c4abea8297d3ebf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Nth\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → n ≤ 5000 → \n    let p := Nat.nth Nat.Prime (n - 1)\n    ∃ q : ℕ, Nat.Prime q ∧ p < q ∧ q ∣ 2 ^ n * p + 1\n",
+    "state": "preparing",
+    "target_digest": "5aafd20d97989d8f6e190d61db5efbcd198147270896696e9ae5fbef86f7d8e0"
+  },
+  "target_id": "proposition"
+}
