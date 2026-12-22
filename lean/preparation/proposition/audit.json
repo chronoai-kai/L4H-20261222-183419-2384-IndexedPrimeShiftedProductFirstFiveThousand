@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the proposition is included and uses the first indexed prime. No zero case is added.",
+      "clause": "lower",
+      "conclusion": "Each index satisfying both bounds needs the same prime-divisor witness as in the general conjecture.",
+      "definitions": "The positive indices are interpreted using the same one-based prime position as the general statement.",
+      "dependencies": "The encoding uses a natural lower bound together with the same zero-based prime enumeration offset.",
+      "hypotheses": "The lower bound admits one and excludes zero. The upper bound is separately imposed on the same natural index.",
+      "nonvacuity": "The first admissible input gives a shifted product of five and its prime witness is greater than the first prime.",
+      "quantifiers": "The main index is universally quantified and the first bound gates the domain at one.",
+      "scope_and_credit": "The author starts the finite interval at one in the third paragraph of the body inherited by revision three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five thousand is admitted and five thousand and one is excluded. No exclusion of the upper endpoint is present.",
+      "clause": "upper",
+      "conclusion": "The witness assertion must hold at the upper endpoint and at every earlier index that meets the lower bound.",
+      "definitions": "The numeral five thousand is a bound on the index itself, not on the selected prime or the divisor.",
+      "dependencies": "This condition uses natural order with an exact numeral. It imposes no upper bound on the shifted product.",
+      "hypotheses": "The upper inequality is inclusive. The index five thousand remains in scope and the next index does not.",
+      "nonvacuity": "The interval is nonempty because its lower endpoint is no greater than the specified upper endpoint.",
+      "quantifiers": "The upper bound constrains the same universally quantified index as the lower bound.",
+      "scope_and_credit": "The displayed inequality in the original finite report states five thousand as its inclusive endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index the product and strict divisor conditions match the unrestricted formulation exactly.",
+      "clause": "same",
+      "conclusion": "The bounded result asserts precisely the pointwise instance of the general conjecture at every admitted index.",
+      "definitions": "The bounded target repeats the same indexed prime, exponential power, multiplication, shift and divisor relation.",
+      "dependencies": "Both assigned files import the same natural prime enumeration and use the same zero-based offset.",
+      "hypotheses": "The two range hypotheses are the only new restrictions. The primality, strict comparison and divisibility conditions are unchanged.",
+      "nonvacuity": "The first index gives the same prime witness as in the general target and shows the general predicate was not replaced by a weaker one.",
+      "quantifiers": "For each index in the bounded range the witness remains existential inside the two index hypotheses.",
+      "scope_and_credit": "The third paragraph explicitly refers back to the conjecture in the second paragraph. It introduces no alternate prime-index convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The report says all indices in the interval. Omitting either endpoint would make the resulting target weaker than the report.",
+      "clause": "verified",
+      "conclusion": "The target is a proposition to verify. It neither asserts that the general conjecture holds nor treats the reported run as formal verification.",
+      "definitions": "For a fixed index the assertion is that there exists a prime divisor strictly greater than the indexed prime.",
+      "dependencies": "The assigned Lean input is a proposition declaration only. The author's report is source evidence for the inventory and not a Lean proof.",
+      "hypotheses": "The report is limited to the exact finite interval. The prose does not supply a separate certificate or hypothesize one of the witnesses.",
+      "nonvacuity": "The interval contains ordinary instances, including the first index. An assertion about no counterexamples outside this interval is not inferred.",
+      "quantifiers": "The reported finite check covers every index in the closed interval, not merely a sample or at least one example.",
+      "scope_and_credit": "MaximkaRpeka123 made the report. The second revision edits its wording and the third revision changes the title without adding verification evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fbf6b5fa0387ab4e85b9d12c3e724ceeacfaa4eee42866de2850b78c7ea74ec8",
+  "repository": "lean4human/L4H-20261222-183419-2384-IndexedPrimeShiftedProductFirstFiveThousand",
+  "reviewer_operation": "site-review-mhk33wp2QHYC6ZkcCJv5Bau8f0FciczzVrCES4G1gw4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the finite lower bound, finite upper bound, reuse of exactly the same pointwise conjecture, and universal coverage of the reported interval. The Lean input elaborates and expresses the finite claim, but it contains no proof or assertion that a computation has been reproduced.",
+  "source_digest": "b6e458f1347edf69830b391e293b52b7b8037e2f66b9ab41c4abea8297d3ebf8",
+  "target_id": "proposition"
+}
